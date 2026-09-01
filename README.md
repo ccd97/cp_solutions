@@ -4,6 +4,7 @@
     - codechef
     - codeforces
     - hackerank
+    - leetcode
 - The codes are written in:
     - c++14 (majority of solutions)
     - python3
