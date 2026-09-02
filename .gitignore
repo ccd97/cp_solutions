@@ -5,10 +5,16 @@ temp
 # Executables
 *.out
 
-# Hide all hidden files
+# Hide all hidden files except required config
 .*
 !/.gitignore
 !/.gitlab-ci.yml
+!/.github/
+!/.github/**
 
 # Exclude CP-test
 CP-test
+
+# Generated build data for GitHub Pages
+docs/solutions.json
+solutions.json
