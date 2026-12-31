@@ -1,0 +1,25 @@
+name: Trigger site rebuild
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "leetcode/**"
+      - "codeforces/**"
+      - "hackerrank/**"
+      - "codechef/**"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare rebuild
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          test -n "$CF_DEPLOY_HOOK_URL" || { echo "CF_DEPLOY_HOOK_URL secret is not set"; exit 1; }
+          curl -fsS --max-time 15 --retry 2 -X POST "$CF_DEPLOY_HOOK_URL"
